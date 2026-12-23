@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["SSS", "SIS", "SSS"], "key": {"S": "minecraft:stone", "I": "minecraft:iron_ingot"}, "result": {"id": "cloudmon:arena", "count": 1}}

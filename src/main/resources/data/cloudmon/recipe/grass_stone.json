@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": [" X ", "XAX", " X "], "key": {"X": "minecraft:wheat_seeds", "A": "minecraft:amethyst_shard"}, "result": {"id": "cloudmon:grass_stone", "count": 1}}
