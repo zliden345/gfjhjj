@@ -32,6 +32,10 @@ public class CloudmonClient implements ClientModInitializer {
 
         KeyBinding pedia = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.cloudmon.pedia", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, "category.cloudmon"));
+        KeyBinding previous = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.cloudmon.previous", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UP, "category.cloudmon"));
+        KeyBinding next = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.cloudmon.next", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_DOWN, "category.cloudmon"));
         KeyBinding summon = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.cloudmon.summon", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, "category.cloudmon"));
         KeyBinding menu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -47,6 +51,8 @@ public class CloudmonClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (hud.wasPressed()) TeamHud.visible = !TeamHud.visible;
             while (summon.wasPressed()) ClientPlayNetworking.send(new Net.Action("summon", 0));
+            while (previous.wasPressed()) ClientPlayNetworking.send(new Net.Action("cycle", 0));
+            while (next.wasPressed()) ClientPlayNetworking.send(new Net.Action("cycle", 1));
             while (pedia.wasPressed()) ClientPlayNetworking.send(new Net.Action("pedia", 0));
             while (menu.wasPressed()) ClientPlayNetworking.send(new Net.Action("menu", 0));
         });

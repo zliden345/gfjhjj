@@ -28,6 +28,7 @@ class ArenaScreen extends BaseScreen {
     @Override
     public void render(DrawContext ctx, int mx, int my, float delta) {
         super.render(ctx, mx, my, delta);
+        for (Gyms g : Gyms.values()) TypeIcons.draw(ctx, g.element, width / 2 - 106, top() + 5 + g.ordinal() * 22);
         ctx.drawCenteredTextWithShadow(textRenderer, "Значки: " + Integer.bitCount(badges) + " из " + Gyms.values().length,
             width / 2, top() - 12, 0xFFDD55);
     }

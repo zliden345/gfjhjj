@@ -49,6 +49,7 @@ final class TeamHud {
         ctx.drawTextWithShadow(text, text.trimToWidth(m.species.title, w - 38), x + 36, y + 4, 0xFFFFFF);
         ctx.drawTextWithShadow(text, m.fainted ? "Без сил" : "Ур." + m.level + " " + m.hp() + "/" + m.maxHp(),
             x + 36, y + 14, m.fainted ? 0xFF5555 : 0xBBDDFF);
+        TypeIcons.row(ctx, m.species.elements(), x + w - TypeIcons.width(m.species.elements()) - 2, y + 13);
         int bar = w - 40;
         ctx.fill(x + 36, y + 24, x + 36 + bar, y + 26, 0xFF000000);
         ctx.fill(x + 36, y + 24, x + 36 + bar * m.xp / m.needXp(), y + 26, 0xFF55CCFF);

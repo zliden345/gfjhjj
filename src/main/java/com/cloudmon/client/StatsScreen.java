@@ -43,7 +43,9 @@ class StatsScreen extends BaseScreen {
         line(ctx, m.species.title, x, y, color(m.species.element));
         preview(ctx, m.species, m.stones, x, y + 14, 120, 90, 45, mx, my);
         int sx = x + 130;
-        line(ctx, "Тип: " + m.species.types(), sx, y, 0xFFFFFF);
+        line(ctx, "Тип:", sx, y, 0xFFFFFF);
+        TypeIcons.row(ctx, m.species.elements(), sx + 28, y - 1);
+        line(ctx, m.species.types(), sx + 32 + TypeIcons.width(m.species.elements()), y, 0xBBBBBB);
         line(ctx, "Уровень: " + m.level, sx, y + 14, 0xFFFFFF);
         line(ctx, "Опыт: " + m.xp + " / " + m.needXp(), sx, y + 28, 0x88DDFF);
         line(ctx, "Здоровье: " + m.hp() + " / " + m.maxHp(), sx, y + 42, 0xAAFFAA);
@@ -58,9 +60,10 @@ class StatsScreen extends BaseScreen {
         var moves = m.moves();
         for (int i = 0; i < moves.size(); i++) {
             Move move = moves.get(i);
+            TypeIcons.draw(ctx, move.element(), x, y + 113 + i * 13);
             line(ctx, move.name() + " (" + move.element().title() + ") "
                 + (move.heal() > 0 ? "+" + move.heal() + " HP" : move.power() + " · " + move.accuracy() + "%"),
-                x, y + 114 + i * 13, color(move.element()));
+                x + 12, y + 114 + i * 13, color(move.element()));
         }
     }
 }

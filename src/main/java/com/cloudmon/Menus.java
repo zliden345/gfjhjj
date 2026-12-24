@@ -5,6 +5,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.*;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.math.BlockPos;
 import java.util.*;
@@ -225,6 +226,26 @@ public final class Menus {
                 open(p);
             }
             case "ride" -> Companions.ride(p);
+            // Стрелки в игре: 1 — следующий клаудмон, 0 — предыдущий.
+            case "cycle" -> {
+                if (Battles.busy(p.getUuid()) || team.size() < 2) return;
+                Collections.rotate(team, arg == 1 ? -1 : 1);
+                state.markDirty();
+                sync(p);
+                if (Companions.isOut(p.getUuid())) Companions.summon(p);
+                TeamState.Member first = team.get(0);
+                p.sendMessage(Text.literal("Активный: " + first.species.title + " (ур. " + first.level + ")"), true);
+            }
+            // Кнопки в ПК: arg = номер * 10 + направление (0 вверх, 1 вниз).
+            case "shift" -> {
+                int from = arg / 10, to = from + (arg % 10 == 0 ? -1 : 1);
+                if (Battles.busy(p.getUuid()) || arg < 0 || from >= team.size() || to < 0 || to >= team.size()) return;
+                Collections.swap(team, from, to);
+                state.markDirty();
+                sync(p);
+                if ((from == 0 || to == 0) && Companions.isOut(p.getUuid())) Companions.summon(p);
+                pc(p);
+            }
             case "deposit" -> {
                 if (Battles.busy(p.getUuid()) || team.size() <= 1 || arg < 0 || arg >= team.size()) return;
                 if (state.pc(p.getUuid()).size() >= 120) return;

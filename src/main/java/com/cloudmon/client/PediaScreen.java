@@ -26,8 +26,10 @@ class PediaScreen extends BaseScreen {
 
     @Override
     protected void init() {
+        addDrawableChild(ButtonWidget.builder(Text.literal("Таблица типов"), b -> client.setScreen(new TypeChartScreen(this)))
+            .dimensions(width / 2 - 104, top() + 172, 100, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Закрыть"), b -> close())
-            .dimensions(width / 2 - 50, top() + 172, 100, 20).build());
+            .dimensions(width / 2 + 4, top() + 172, 100, 20).build());
     }
 
     private int at(double mx, double my) {
@@ -75,7 +77,7 @@ class PediaScreen extends BaseScreen {
             return;
         }
         ctx.drawCenteredTextWithShadow(textRenderer, s.title, middle, top() + 4, color(s.element));
-        ctx.drawCenteredTextWithShadow(textRenderer, textRenderer.trimToWidth(s.types(), 100), middle, top() + 14, 0xBBBBBB);
+        TypeIcons.row(ctx, s.elements(), middle - TypeIcons.width(s.elements()) / 2, top() + 14);
         Previews.draw(ctx, s, 0, x, top() + 24, 96, 60, 30, mx, my);
         int y = text(ctx, s.habitat(), x, top() + 88);
         if (s == Species.FAIR) text(ctx, "С 26 ур.: камень огня, воды или электро", x, y + 4);

@@ -74,7 +74,7 @@ class BattleScreen extends BaseScreen {
             List<Move> moves = team.get(active).moves();
             for (int i = 0; i < 4; i++) {
                 Move m = moves.get(i);
-                String info = m.heal() > 0 ? " +" + m.heal() + " HP" : " " + m.power() + " · " + m.accuracy() + "%";
+                String info = m.heal() > 0 ? " +" + m.heal() + " HP" : " " + m.power() + "·" + m.accuracy() + "%";
                 var b = button(Text.literal(m.name() + info), x + (i % 2) * 161, y + 138 + (i / 2) * 22, 159, "move", i);
                 if (hp[active] > 0) usable.add(b); else b.active = false;
             }
@@ -115,6 +115,7 @@ class BattleScreen extends BaseScreen {
         ctx.fill(x + 6, y + 15, x + 150, y + 20, 0xFF000000);
         ctx.fill(x + 6, y + 15, x + 6 + Math.min(144, 144 * health / max), y + 20, bar);
         if (model) preview(ctx, s, stones, x + 8 + shake, y + 24, 140, 72, 36, mx + shake, my);
+        TypeIcons.row(ctx, s.elements(), x + 6, y + 23);
     }
 
     private static void square(DrawContext ctx, float x, float y, int r, int color) {
@@ -157,6 +158,12 @@ class BattleScreen extends BaseScreen {
             hit && me ? shake : 0, !inBall && !caught, x + 60, y + 60);
         for (int i = 0; i < log.length; i++)
             ctx.drawTextWithShadow(textRenderer, now == null ? log[i] : "...", x + 5, y + 104 + i * 8, 0xFFFFFF);
+        // Тип каждой атаки на её кнопке.
+        if (!over) {
+            List<Move> moves = team.get(active).moves();
+            for (int i = 0; i < 4; i++)
+                TypeIcons.draw(ctx, moves.get(i).element(), x + (i % 2) * 161 + 3, y + 143 + (i / 2) * 22);
+        }
         String foeInfo = (trainer.isEmpty() ? "" : "ещё: " + foesLeft + "  ") + foeStatus;
         if (now == null) {
             ctx.drawTextWithShadow(textRenderer, myStatus, x + 6, y + 89, 0xFFAA55);

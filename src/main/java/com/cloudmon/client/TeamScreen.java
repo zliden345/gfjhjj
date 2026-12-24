@@ -60,6 +60,7 @@ class TeamScreen extends BaseScreen {
             }
             ctx.drawCenteredTextWithShadow(textRenderer, starter ? s.title : s.title + " · ур. " + members.get(i).level + (members.get(i).fainted ? " ✖" : ""), cardX(i) + 50, cardY(i) + 4, color(s.element));
             preview(ctx, s, starter ? 0 : members.get(i).stones, cardX(i) + 5, cardY(i) + 14, 90, 54, 30, mx, my);
+            TypeIcons.row(ctx, s.elements(), cardX(i) + 3, cardY(i) + 15);
         }
     }
 }

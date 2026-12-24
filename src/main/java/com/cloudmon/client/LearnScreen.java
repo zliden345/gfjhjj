@@ -38,5 +38,8 @@ class LearnScreen extends BaseScreen {
         preview(ctx, member.species, member.stones, width / 2 - 70, height / 2 - 92, 140, 74, 40, mx, my);
         ctx.drawCenteredTextWithShadow(textRenderer, "Новая атака: " + offered.name() + " " + offered.power()
             + " · " + offered.accuracy() + "%", width / 2, height / 2 - 10, 0xFFFF88);
+        TypeIcons.draw(ctx, offered.element(), width / 2 - 4, height / 2 - 21);
+        for (int i = 0; i < 4; i++)
+            TypeIcons.draw(ctx, member.moves().get(i).element(), width / 2 - 86, height / 2 + 9 + i * 22);
     }
 }
