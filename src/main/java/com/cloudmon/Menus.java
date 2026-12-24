@@ -38,10 +38,12 @@ public final class Menus {
     }
 
     /** Надевает камень или снимает уже надетый; снятый камень возвращается в инвентарь. */
-    private static void toggleStone(ServerPlayerEntity p, TeamState state, TeamState.Member m, Element element) {
+    private static boolean toggleStone(ServerPlayerEntity p, TeamState state, TeamState.Member m, Element element) {
+        Species evolved = m.species.stoneEvolution(element);
+        if (evolved != null) return evolveWithStone(p, state, m, evolved, element);
         if (!m.species.elements().contains(element)) {
             Chat.say(p, m.species.title + " не может носить камень типа «" + element.title() + "».", Formatting.RED);
-            return;
+            return false;
         }
         StoneItem item = CloudmonMod.STONES.get(element);
         int bit = 1 << element.ordinal();
@@ -51,13 +53,36 @@ public final class Menus {
         } else {
             if (!p.isCreative() && !takeOne(p, item)) {
                 Chat.say(p, "В инвентаре нет камня типа «" + element.title() + "».", Formatting.GOLD);
-                return;
+                return false;
             }
             m.stones |= bit;
         }
         state.markDirty();
         sync(p);
         Companions.refresh(p);
+        return false;
+    }
+
+    /** Эволюция камнем: камень остаётся на клаудмоне как аксессуар. */
+    private static boolean evolveWithStone(ServerPlayerEntity p, TeamState state, TeamState.Member m,
+                                           Species evolved, Element element) {
+        if (m.level < m.species.evolveLevel()) {
+            Chat.say(p, m.species.title + " сможет эволюционировать с " + m.species.evolveLevel() + " уровня.", Formatting.GOLD);
+            return false;
+        }
+        if (!p.isCreative() && !takeOne(p, CloudmonMod.STONES.get(element))) {
+            Chat.say(p, "В инвентаре нет камня типа «" + element.title() + "».", Formatting.GOLD);
+            return false;
+        }
+        String old = m.species.title;
+        m.evolveInto(evolved);
+        m.stones |= 1 << element.ordinal();
+        state.markDirty();
+        sync(p);
+        // Модель другая, поэтому призванного клаудмона выпускаем заново.
+        if (Companions.isOut(p.getUuid())) Companions.summon(p);
+        Chat.say(p, old + " эволюционировал в " + evolved.title + "!", Formatting.LIGHT_PURPLE);
+        return true;
     }
 
     static boolean takeOne(ServerPlayerEntity p, Item item) {
@@ -80,8 +105,8 @@ public final class Menus {
             Chat.say(p, "Этот камень уже надет. Снять его можно в ПК.", Formatting.GRAY);
             return;
         }
-        toggleStone(p, state, m, element);
-        if (m.wears(element)) Chat.say(p, m.species.title + " надел камень!", Formatting.GREEN);
+        if (toggleStone(p, state, m, element)) open(p);
+        else if (m.wears(element)) Chat.say(p, m.species.title + " надел камень!", Formatting.GREEN);
     }
 
     private static void changed(ServerPlayerEntity p, TeamState state) {
@@ -224,8 +249,9 @@ public final class Menus {
                 List<TeamState.Member> from = arg / 10000 == 1 ? state.pc(p.getUuid()) : team;
                 int index = arg % 10000 / 10, element = arg % 10;
                 if (Battles.busy(p.getUuid()) || arg < 0 || index >= from.size() || element >= Element.values().length) return;
-                toggleStone(p, state, from.get(index), Element.values()[element]);
-                pc(p);
+                // После эволюции сразу предлагаем новую атаку (для команды).
+                if (toggleStone(p, state, from.get(index), Element.values()[element]) && from == team) open(p);
+                else pc(p);
             }
             case "pedia" -> { if (!Battles.busy(p.getUuid())) pedia(p); }
             case "gym" -> {

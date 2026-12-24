@@ -9,7 +9,7 @@ import java.util.*;
 
 /** Клаудпедия: кого видел, кого поймал, где искать. */
 class PediaScreen extends BaseScreen {
-    private static final int COLUMNS = 6, CELL_W = 34, CELL_H = 40;
+    private static final int COLUMNS = 8, CELL_W = 26, CELL_H = 32;
     private static int selected = 0;
     private final Set<String> seen = new HashSet<>(), caught = new HashSet<>();
 
@@ -64,8 +64,8 @@ class PediaScreen extends BaseScreen {
             + " из " + all.length, width / 2, top() - 11, 0xFFFFFF);
         for (int i = 0; i < all.length; i++) {
             int x = left() + i % COLUMNS * CELL_W, y = top() + i / COLUMNS * CELL_H;
-            if (known(all[i])) Previews.draw(ctx, all[i], 0, x + 1, y + 1, CELL_W - 4, CELL_H - 6, 15, mx, my);
-            else ctx.drawCenteredTextWithShadow(textRenderer, "?", x + CELL_W / 2 - 1, y + 14, 0x777777);
+            if (known(all[i])) Previews.draw(ctx, all[i], 0, x + 1, y + 1, CELL_W - 4, CELL_H - 6, 11, mx, my);
+            else ctx.drawCenteredTextWithShadow(textRenderer, "?", x + CELL_W / 2 - 1, y + 10, 0x777777);
         }
         Species s = all[selected];
         int x = left() + 214, middle = left() + 262;
@@ -78,6 +78,7 @@ class PediaScreen extends BaseScreen {
         ctx.drawCenteredTextWithShadow(textRenderer, textRenderer.trimToWidth(s.types(), 100), middle, top() + 14, 0xBBBBBB);
         Previews.draw(ctx, s, 0, x, top() + 24, 96, 60, 30, mx, my);
         int y = text(ctx, s.habitat(), x, top() + 88);
+        if (s == Species.FAIR) text(ctx, "С 26 ур.: камень огня, воды или электро", x, y + 4);
         if (s.evolution() != null) text(ctx, "Эволюция с " + s.evolveLevel() + " ур. в " + s.evolution().title, x, y + 4);
     }
 

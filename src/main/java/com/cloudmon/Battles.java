@@ -91,7 +91,7 @@ public final class Battles {
         for (int i = 0; i < count; i++) {
             Species s = pool.get(RNG.nextInt(pool.size()));
             int foeLevel = Math.max(2, Math.min(50, level + RNG.nextInt(3) - 1));
-            if (foeLevel >= s.evolveLevel()) s = s.evolution();
+            if (s.evolution() != null && foeLevel >= s.evolveLevel()) s = s.evolution();
             b.queue.add(s);
             b.levels.add(foeLevel);
         }
@@ -499,6 +499,7 @@ public final class Battles {
             case ROCK -> ParticleTypes.POOF;
             case FIGHT -> ParticleTypes.EXPLOSION;
             case DARK -> ParticleTypes.SMOKE;
+            case CHARM -> ParticleTypes.HEART;
         });
         sound(p, SoundEvents.ENTITY_PLAYER_ATTACK_STRONG);
     }

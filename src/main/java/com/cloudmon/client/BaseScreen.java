@@ -36,6 +36,7 @@ abstract class BaseScreen extends Screen {
             case ROCK -> 0xFFBBAA88;
             case FIGHT -> 0xFFDD7755;
             case DARK -> 0xFFAA77DD;
+            case CHARM -> 0xFFFF88CC;
         };
     }
 

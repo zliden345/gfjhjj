@@ -89,14 +89,19 @@ class PcScreen extends BaseScreen {
         });
         else add("В ПК", infoX + 3, top + 165, infoW - 6, team.size() > 1, () -> send("deposit", selected));
 
-        List<Element> elements = m.species.elements();
+        List<Element> elements = new ArrayList<>(m.species.elements());
+        // Камни эволюции появляются, когда дорос уровень.
+        if (m.level >= m.species.evolveLevel())
+            for (Element element : Element.values())
+                if (m.species.stoneEvolution(element) != null) elements.add(element);
         int w = (infoW - 6 - (elements.size() - 1) * 2) / elements.size();
         for (int i = 0; i < elements.size(); i++) {
             Element element = elements.get(i);
             var b = add("", infoX + 3 + i * (w + 2), top + 143, w, true,
                 () -> send("stone", (inBox ? 10000 : 0) + selected * 10 + element.ordinal()));
             String name = CloudmonMod.STONES.get(element).getName().getString();
-            b.setTooltip(Tooltip.of(Text.literal(m.wears(element)
+            Species evolved = m.species.stoneEvolution(element);
+            b.setTooltip(Tooltip.of(Text.literal(evolved != null ? "Эволюция в " + evolved.title + ": " + name : m.wears(element)
                 ? "Снять: " + name : "Надеть: " + name + " (+10% к атакам: " + element.title() + ")")));
             stoneButtons.put(b, element);
         }
@@ -220,8 +225,10 @@ class PcScreen extends BaseScreen {
                 x, top + 101 + i * 10, color(moves.get(i).element()));
         stoneButtons.forEach((b, element) -> {
             int cx = b.getX() + b.getWidth() / 2;
-            ctx.drawItem(new ItemStack(CloudmonMod.STONES.get(element)), cx - 12, b.getY() + 2);
-            ctx.drawTextWithShadow(textRenderer, m.wears(element) ? "✔" : "+", cx + 6, b.getY() + 6,
+            // На узких кнопках (четыре камня у Фейр) помещается только значок.
+            boolean small = b.getWidth() < 30;
+            ctx.drawItem(new ItemStack(CloudmonMod.STONES.get(element)), cx - (small ? 8 : 12), b.getY() + 2);
+            if (!small) ctx.drawTextWithShadow(textRenderer, m.wears(element) ? "✔" : "+", cx + 6, b.getY() + 6,
                 m.wears(element) ? 0x66FF66 : b.active ? 0xFFFFFF : 0x777777);
         });
     }

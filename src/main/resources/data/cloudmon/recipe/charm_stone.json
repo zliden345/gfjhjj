@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": [" X ", "XAX", " X "], "key": {"X": "minecraft:pink_dye", "A": "minecraft:amethyst_shard"}, "result": {"id": "cloudmon:charm_stone", "count": 1}}

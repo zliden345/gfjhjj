@@ -34,10 +34,14 @@ public class TeamState extends PersistentState {
         public boolean evolve() {
             Species next = species.evolution();
             if (next == null || level < species.evolveLevel()) return false;
+            evolveInto(next);
+            return true;
+        }
+
+        public void evolveInto(Species next) {
             species = next;
             slot = -2;
             if (next.secondMove() != null) slot2 = -2;
-            return true;
         }
 
         public Member(Species species, int level) { this.species = species; this.level = level; }

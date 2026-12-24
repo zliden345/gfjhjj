@@ -162,9 +162,9 @@ public class CloudmonMod implements ModInitializer {
         FabricDefaultAttributeRegistry.register(type, MobEntity.createMobAttributes()
             .add(EntityAttributes.MAX_HEALTH, 20).add(EntityAttributes.MOVEMENT_SPEED, 0.25).add(EntityAttributes.SCALE, s.scale()).add(EntityAttributes.STEP_HEIGHT, s.rideable() ? 1.1 : 0.6));
         SpawnRestriction.register(type, SpawnLocationTypes.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-            // Найт выходит только ночью, остальные появляются на свету.
+            // Найт выходит только ночью, Шадоулифу свет не нужен, остальные появляются на свету.
             (t, world, reason, pos, random) -> s == Species.NIGHT ? world.toServerWorld().isNight()
-                : world.getBaseLightLevel(pos, 0) > 8);
+                : s == Species.SHADOWLEAF || world.getBaseLightLevel(pos, 0) > 8);
         if (s.base == null) BiomeModifications.addSpawn(Habitats.of(s), SpawnGroup.CREATURE, type, 6, 1, 2);
     }
 
