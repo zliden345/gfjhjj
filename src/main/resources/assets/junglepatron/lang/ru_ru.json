@@ -1,0 +1,22 @@
+{
+ "itemGroup.junglepatron": "Покровитель Джунглей",
+ "block.junglepatron.snake_altar": "Алтарь змея",
+ "item.junglepatron.scale": "Чешуя",
+ "item.junglepatron.patron_fang": "Клык покровителя",
+ "item.junglepatron.venom_blade": "Ядовитый клинок",
+ "item.junglepatron.scale_sword": "Чешуйчатый меч",
+ "item.junglepatron.scale_pickaxe": "Чешуйчатая кирка",
+ "item.junglepatron.scale_axe": "Чешуйчатый топор",
+ "item.junglepatron.scale_shovel": "Чешуйчатая лопата",
+ "item.junglepatron.scale_hoe": "Чешуйчатая мотыга",
+ "item.junglepatron.scale_helmet": "Чешуйчатый шлем",
+ "item.junglepatron.scale_chestplate": "Чешуйчатый нагрудник",
+ "item.junglepatron.scale_leggings": "Чешуйчатые поножи",
+ "item.junglepatron.scale_boots": "Чешуйчатые ботинки",
+ "entity.junglepatron.jungle_patron": "Покровитель джунглей",
+ "entity.junglepatron.venom_blade": "Ядовитый клинок",
+ "entity.junglepatron.venom": "Яд",
+ "biome.junglepatron.glade": "Поляна Покровителя Джунглей",
+ "message.junglepatron.peaceful": "На мирной сложности покровитель не проснётся",
+ "message.junglepatron.awake": "Покровитель уже пробудился"
+}

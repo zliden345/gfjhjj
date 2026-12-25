@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "F",
+  "S",
+  "T"
+ ],
+ "key": {
+  "F": "junglepatron:patron_fang",
+  "S": "junglepatron:scale",
+  "T": "minecraft:stick"
+ },
+ "result": {
+  "id": "junglepatron:venom_blade",
+  "count": 1
+ }
+}

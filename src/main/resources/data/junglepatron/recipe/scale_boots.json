@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S S",
+  "S S"
+ ],
+ "key": {
+  "S": "junglepatron:scale"
+ },
+ "result": {
+  "id": "junglepatron:scale_boots",
+  "count": 1
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "junglepatron:block/snake_altar"
+  },
+  "lit=true": {
+   "model": "junglepatron:block/snake_altar_lit"
+  }
+ }
+}

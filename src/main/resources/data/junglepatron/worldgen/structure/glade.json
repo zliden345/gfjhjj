@@ -1,0 +1,6 @@
+{
+ "type": "junglepatron:glade",
+ "biomes": "#minecraft:is_jungle",
+ "step": "top_layer_modification",
+ "spawn_overrides": {}
+}

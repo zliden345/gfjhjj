@@ -1,0 +1,22 @@
+{
+ "itemGroup.junglepatron": "Jungle Patron",
+ "block.junglepatron.snake_altar": "Snake Altar",
+ "item.junglepatron.scale": "Scale",
+ "item.junglepatron.patron_fang": "Patron Fang",
+ "item.junglepatron.venom_blade": "Venom Blade",
+ "item.junglepatron.scale_sword": "Scale Sword",
+ "item.junglepatron.scale_pickaxe": "Scale Pickaxe",
+ "item.junglepatron.scale_axe": "Scale Axe",
+ "item.junglepatron.scale_shovel": "Scale Shovel",
+ "item.junglepatron.scale_hoe": "Scale Hoe",
+ "item.junglepatron.scale_helmet": "Scale Helmet",
+ "item.junglepatron.scale_chestplate": "Scale Chestplate",
+ "item.junglepatron.scale_leggings": "Scale Leggings",
+ "item.junglepatron.scale_boots": "Scale Boots",
+ "entity.junglepatron.jungle_patron": "Jungle Patron",
+ "entity.junglepatron.venom_blade": "Venom Blade",
+ "entity.junglepatron.venom": "Venom",
+ "biome.junglepatron.glade": "Jungle Patron's Glade",
+ "message.junglepatron.peaceful": "The patron will not wake on Peaceful",
+ "message.junglepatron.awake": "The patron is already awake"
+}

@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "junglepatron:scale"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "junglepatron:scale"
+   }
+  ]
+ }
+}

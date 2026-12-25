@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "S S",
+  "S S"
+ ],
+ "key": {
+  "S": "junglepatron:scale"
+ },
+ "result": {
+  "id": "junglepatron:scale_leggings",
+  "count": 1
+ }
+}

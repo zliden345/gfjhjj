@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SS",
+  "ST",
+  " T"
+ ],
+ "key": {
+  "S": "junglepatron:scale",
+  "T": "minecraft:stick"
+ },
+ "result": {
+  "id": "junglepatron:scale_axe",
+  "count": 1
+ }
+}
