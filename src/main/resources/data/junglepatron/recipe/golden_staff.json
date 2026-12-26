@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P",
+  " G",
+  " G"
+ ],
+ "key": {
+  "P": "junglepatron:sun_particle",
+  "G": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "junglepatron:golden_staff",
+  "count": 1
+ }
+}

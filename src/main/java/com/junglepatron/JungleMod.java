@@ -38,14 +38,14 @@ public class JungleMod implements ModInitializer {
 
     public static Identifier id(String path) { return Identifier.of(ID, path); }
 
-    private static Item item(String name, Function<Item.Settings, Item> factory, Item.Settings settings) {
+    public static Item item(String name, Function<Item.Settings, Item> factory, Item.Settings settings) {
         RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id(name));
         Item item = Registry.register(Registries.ITEM, key, factory.apply(settings.registryKey(key)));
         ALL.add(item);
         return item;
     }
 
-    private static <T extends Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
+    public static <T extends Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
         RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, id(name));
         return Registry.register(Registries.ENTITY_TYPE, key, builder.build(key));
     }
@@ -108,6 +108,7 @@ public class JungleMod implements ModInitializer {
             if (fullSet(target)) poison(attacker, target, 100);
         });
 
+        com.junglepatron.sun.Sun.register();
         Glade.register();
     }
 

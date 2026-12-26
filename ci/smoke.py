@@ -67,7 +67,21 @@ try:
             for item in ('scale', 'patron_fang'):
                 r = run(f'execute if entity @e[type=item,nbt={{Item:{{id:"junglepatron:{item}"}}}}]')
                 check('drop ' + item, 'passed' in r, r)
-    for item in ('scale_sword', 'scale_chestplate', 'venom_blade'):
+    run('forceload add -16 -16 16 16')
+    time.sleep(8)
+    for mob in ('sun_ghoul', 'sun_knight', 'sun_hopper'):
+        r = run(f'summon junglepatron:{mob} 0 200 0')
+        check('summon ' + mob, 'Summoned' in r, r)
+    for table in ('entities/sun_ghoul', 'entities/sun_knight', 'entities/sun_hopper'):
+        r = run(f'loot spawn 0 200 0 loot junglepatron:{table}')
+        check('loot ' + table, 'Dropped' in r, r)
+    run('time set 2000')
+    r = run('zhara start')
+    check('heat start', 'начался' in r, r)
+    r = run('zhara stop')
+    check('heat stop', 'остановлен' in r, r)
+    for item in ('scale_sword', 'scale_chestplate', 'venom_blade', 'sun_sword', 'golden_staff', 'sun_charm',
+                 'solar_amulet', 'hopper_charm', 'sun_particle'):
         r = run(f'summon item 0 200 0 {{Item:{{id:"junglepatron:{item}",count:1}}}}')
         check('item ' + item, 'Summoned' in r, r)
     run('stop')

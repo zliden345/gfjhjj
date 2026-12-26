@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.junglepatron.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerEntityMixin", "PlayerScreenHandlerMixin"],
+  "client": ["ClientWorldMixin", "BackgroundRendererMixin", "RecipeBookScreenAccessor", "RecipeBookScreenMixin",
+    "InventoryScreenMixin", "CreativeScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

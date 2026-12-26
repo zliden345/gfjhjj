@@ -18,5 +18,18 @@
  "entity.junglepatron.venom": "Яд",
  "biome.junglepatron.glade": "Поляна Покровителя Джунглей",
  "message.junglepatron.peaceful": "На мирной сложности покровитель не проснётся",
- "message.junglepatron.awake": "Покровитель уже пробудился"
+ "message.junglepatron.awake": "Покровитель уже пробудился",
+ "item.junglepatron.sun_particle": "Частичка солнца",
+ "item.junglepatron.sun_charm": "Амулет солнца",
+ "item.junglepatron.golden_staff": "Золотой посох",
+ "item.junglepatron.sun_sword": "Меч солнца",
+ "item.junglepatron.solar_amulet": "Солнечный амулет",
+ "item.junglepatron.hopper_charm": "Попрыгун",
+ "entity.junglepatron.sun_ghoul": "Солнечный упырь",
+ "entity.junglepatron.sun_knight": "Солнечный рыцарь",
+ "entity.junglepatron.sun_hopper": "Солнечный прыгун",
+ "event.junglepatron.heat": "Зной",
+ "message.junglepatron.heat_start": "Наступает Зной!",
+ "message.junglepatron.heat_end": "Зной спал",
+ "message.junglepatron.charm_fail": "Амулет молчит: нужен день в верхнем мире без активного Зноя"
 }

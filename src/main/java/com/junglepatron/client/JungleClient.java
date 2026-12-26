@@ -21,6 +21,7 @@ public class JungleClient implements ClientModInitializer {
         EntityRendererRegistry.register(JungleMod.PATRON, PatronRenderer::new);
         EntityRendererRegistry.register(JungleMod.VENOM, FlyingItemEntityRenderer::new);
         EntityRendererRegistry.register(JungleMod.BLADE_ENTITY, ctx -> new FlyingItemEntityRenderer<>(ctx, 1.6f, true));
+        SunClient.register();
         BlockRenderLayerMap.INSTANCE.putBlock(JungleMod.ALTAR, RenderLayer.getCutout());
 
         // ЛКМ с клинком в руке метает его вместо удара и ломания блоков.

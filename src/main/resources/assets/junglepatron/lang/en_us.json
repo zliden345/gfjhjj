@@ -18,5 +18,18 @@
  "entity.junglepatron.venom": "Venom",
  "biome.junglepatron.glade": "Jungle Patron's Glade",
  "message.junglepatron.peaceful": "The patron will not wake on Peaceful",
- "message.junglepatron.awake": "The patron is already awake"
+ "message.junglepatron.awake": "The patron is already awake",
+ "item.junglepatron.sun_particle": "Sun Particle",
+ "item.junglepatron.sun_charm": "Charm of the Sun",
+ "item.junglepatron.golden_staff": "Golden Staff",
+ "item.junglepatron.sun_sword": "Sun Sword",
+ "item.junglepatron.solar_amulet": "Solar Amulet",
+ "item.junglepatron.hopper_charm": "Hopper",
+ "entity.junglepatron.sun_ghoul": "Sun Ghoul",
+ "entity.junglepatron.sun_knight": "Sun Knight",
+ "entity.junglepatron.sun_hopper": "Sun Hopper",
+ "event.junglepatron.heat": "Heatwave",
+ "message.junglepatron.heat_start": "The Heatwave begins!",
+ "message.junglepatron.heat_end": "The Heatwave is over",
+ "message.junglepatron.charm_fail": "The charm is silent: needs daytime in the Overworld"
 }

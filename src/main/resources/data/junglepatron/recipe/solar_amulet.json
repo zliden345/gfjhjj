@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "junglepatron:sun_particle",
+  "junglepatron:sun_particle",
+  "junglepatron:sun_particle",
+  "junglepatron:sun_particle",
+  "junglepatron:sun_particle"
+ ],
+ "result": {
+  "id": "junglepatron:solar_amulet",
+  "count": 1
+ }
+}

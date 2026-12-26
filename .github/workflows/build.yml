@@ -15,10 +15,8 @@ jobs:
       - name: Server smoke test
         timeout-minutes: 15
         run: python3 ci/smoke.py
-      - name: Client resource check
-        timeout-minutes: 12
+      - name: In-game check
+        timeout-minutes: 15
         run: |
-          timeout 300 xvfb-run -a gradle runClient > client.log 2>&1 || true
-          grep -E "Created: .*atlas|Sound engine started" client.log | head -5
-          grep -iE "junglepatron.*(missing|unable|fail|error)|(missing|unable|fail|error).*junglepatron|Missing textures|Reported exception|Crash Report|Mixin apply failed" client.log | head -30 || true
-          grep -q "Created: .*atlas" client.log
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick xdotool >/dev/null
+          xvfb-run -a -s "-screen 0 1280x720x24" python3 ci/play.py

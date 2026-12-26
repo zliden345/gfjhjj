@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "junglepatron",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "Покровитель Джунглей",
   "environment": "*",
+  "mixins": ["junglepatron.mixins.json"],
   "entrypoints": {
     "main": ["com.junglepatron.JungleMod"],
     "client": ["com.junglepatron.client.JungleClient"]
