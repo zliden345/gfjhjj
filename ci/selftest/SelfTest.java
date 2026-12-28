@@ -364,17 +364,24 @@ public class SelfTest implements ClientModInitializer {
             ZombieEntity z = zombie(0, 2);
             Criticals c = on(Criticals.class);
             run(() -> ((Setting.Mode) c.settings.getFirst()).set("Jump"));
+            waitTicks(20);
             on(KillAura.class);
-            StringBuilder trace = new StringBuilder();
-            boolean hit = false;
-            for (int i = 0; i < 60 && !hit; i++) {
-                waitTicks(1);
-                trace.append(game(() -> String.format(java.util.Locale.ROOT, "[g=%b fall=%.2f y=%.2f vy=%.2f cd=%.1f t=%b]",
-                        mc.player.isOnGround(), mc.player.fallDistance, mc.player.getY() - by, mc.player.getVelocity().y,
-                        mc.player.getAttackCooldownProgress(0.5f), ModuleManager.get(KillAura.class).target() != null)));
-                hit = z.getHealth() < z.getMaxHealth();
-            }
-            check(hit, "no damage " + trace);
+            check(waitFor(() -> z.getHealth() < z.getMaxHealth(), 80), "no damage");
+            float dealt = z.getMaxHealth() - z.getHealth();
+            check(dealt > 1.2f, "not critical, damage " + dealt);
+        });
+
+        test("Criticals while sprinting", () -> {
+            ZombieEntity z = zombie(0, 3);
+            on(Criticals.class);
+            waitTicks(20);
+            run(() -> {
+                mc.player.setSprinting(true);
+                mc.interactionManager.attackEntity(mc.player, mc.world.getEntityById(z.getId()));
+            });
+            waitTicks(8);
+            float dealt = z.getMaxHealth() - z.getHealth();
+            check(dealt > 1.2f, "not critical, damage " + dealt);
         });
 
         test("TriggerBot", () -> {
@@ -629,6 +636,7 @@ public class SelfTest implements ClientModInitializer {
             check(WorldOverlay.drawn >= 5, "shapes drawn: " + WorldOverlay.drawn);
             on(KillAura.class);
             run(() -> ((Setting.Num) ModuleManager.get(KillAura.class).settings.getFirst()).set(2.0));
+            run(() -> ((Setting.Bool) ModuleManager.get(Tracers.class).settings.get(2)).set(true));
             shot("01_hud_esp");
             on(Sprint.class);
             on(Velocity.class);

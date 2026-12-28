@@ -2,6 +2,7 @@ package com.yosip.client.module.combat;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import com.yosip.client.core.Category;
 import com.yosip.client.core.Module;
@@ -26,13 +27,19 @@ public class Criticals extends Module {
             mc.player.jump();
             return true;
         }
-        return mc.player.fallDistance <= 0.0f;
+        // The client player never accumulates fallDistance, so falling is read from the velocity.
+        return mc.player.getVelocity().y > -0.1;
     }
 
     /** Packet mode: a tiny server side hop right before the hit. */
     public void beforeAttack(Entity target) {
-        if (!isEnabled() || !mode.is("Packet") || !(target instanceof LivingEntity) || !canCrit()) return;
-        if (!mc.player.isOnGround()) return;
+        if (!isEnabled() || !(target instanceof LivingEntity) || !canCrit()) return;
+        // The server gives no critical hit to a sprinting player, so sprint is dropped for this hit.
+        if (mc.player.isSprinting()) {
+            mc.player.setSprinting(false);
+            mc.getNetworkHandler().sendPacket(new ClientCommandC2SPacket(mc.player, ClientCommandC2SPacket.Mode.STOP_SPRINTING));
+        }
+        if (!mode.is("Packet") || !mc.player.isOnGround()) return;
         double x = mc.player.getX(), y = mc.player.getY(), z = mc.player.getZ();
         send(x, y + 0.0625, z);
         send(x, y, z);

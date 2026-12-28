@@ -89,7 +89,7 @@ final class Widgets {
     static final class Armor extends HudElement {
         private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-        Armor() { super("Armor", 0.68f, 1f); }
+        Armor() { super("Armor", 0.5f, 0.83f); }
 
         @Override public void render(DrawContext ctx, boolean preview) {
             List<ItemStack> items = new ArrayList<>();
