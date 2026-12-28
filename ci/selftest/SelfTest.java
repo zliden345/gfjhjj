@@ -621,7 +621,8 @@ public class SelfTest implements ClientModInitializer {
             on(KillAura.class);
             run(() -> ((Setting.Num) ModuleManager.get(KillAura.class).settings.getFirst()).set(2.0));
             shot("01_hud_esp");
-            for (var m : new Class[]{Sprint.class, Velocity.class}) on((Class<Module>) m);
+            on(Sprint.class);
+            on(Velocity.class);
             run(() -> mc.setScreen(new ClickGuiScreen()));
             waitTicks(20);
             shot("02_menu_combat");
