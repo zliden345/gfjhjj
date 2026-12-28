@@ -20,3 +20,7 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
+
+loom {
+    runs { client { programArgs '--width', '1280', '--height', '720' } }
+}

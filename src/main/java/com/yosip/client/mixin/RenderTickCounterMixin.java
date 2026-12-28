@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(RenderTickCounter.Dynamic.class)
 public class RenderTickCounterMixin {
-    @Redirect(method = "beginRenderTick(J)I", at = @At(value = "INVOKE",
+    @Redirect(method = "beginRenderTick(J)I", at = @At(value = "INVOKE", remap = false,
             target = "Lit/unimi/dsi/fastutil/floats/FloatUnaryOperator;apply(F)F"))
     private float yosip$timer(FloatUnaryOperator operator, float tickTime) {
         float millis = operator.apply(tickTime);
