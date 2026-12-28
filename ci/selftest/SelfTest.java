@@ -79,9 +79,9 @@ public class SelfTest implements ClientModInitializer {
         }
     }
 
-    private interface Step { void run() throws Exception; }
+    private interface Action { void run() throws Exception; }
 
-    private void test(String name, Step step) {
+    private void test(String name, Action step) {
         try {
             reset();
             step.run();
@@ -384,7 +384,7 @@ public class SelfTest implements ClientModInitializer {
         });
 
         test("Velocity", () -> {
-            Step push = () -> mc.getServer().submit(() -> {
+            Action push = () -> mc.getServer().submit(() -> {
                 ServerPlayerEntity p = serverPlayer();
                 p.setVelocity(0, 0.3, 1.0);
                 p.velocityModified = true;
