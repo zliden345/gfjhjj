@@ -365,7 +365,16 @@ public class SelfTest implements ClientModInitializer {
             Criticals c = on(Criticals.class);
             run(() -> ((Setting.Mode) c.settings.getFirst()).set("Jump"));
             on(KillAura.class);
-            check(waitFor(() -> z.getHealth() < z.getMaxHealth(), 80), "no damage");
+            StringBuilder trace = new StringBuilder();
+            boolean hit = false;
+            for (int i = 0; i < 60 && !hit; i++) {
+                waitTicks(1);
+                trace.append(game(() -> String.format(java.util.Locale.ROOT, "[g=%b fall=%.2f y=%.2f vy=%.2f cd=%.1f t=%b]",
+                        mc.player.isOnGround(), mc.player.fallDistance, mc.player.getY() - by, mc.player.getVelocity().y,
+                        mc.player.getAttackCooldownProgress(0.5f), ModuleManager.get(KillAura.class).target() != null)));
+                hit = z.getHealth() < z.getMaxHealth();
+            }
+            check(hit, "no damage " + trace);
         });
 
         test("TriggerBot", () -> {
