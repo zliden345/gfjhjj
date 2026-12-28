@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "yosip",
+  "version": "${version}",
+  "name": "Yosip Client",
+  "description": "Utility / PvP client for Minecraft 1.21.4. Right Shift opens the menu.",
+  "authors": ["zliden345"],
+  "icon": "assets/yosip/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.yosip.client.YosipClient"] },
+  "mixins": ["yosip.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*" }
+}
