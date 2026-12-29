@@ -1,0 +1,42 @@
+PASS custom main menu replaces the title screen
+PASS account switching in the menu
+world loaded at 0, -60, -6
+PASS world joined with the chosen account
+PASS TargetHUD, HitParticles and Crosshair
+PASS ChinaHat, Trails and JumpCircles
+PASS mixins apply
+PASS Right Shift opens the menu (real key press)
+PASS module key bind
+PASS Sprint
+PASS Speed
+PASS Step
+PASS Spider
+PASS SafeWalk
+PASS NoSlow (cobweb)
+PASS NoSlow (eating)
+PASS Reach
+PASS KillAura
+PASS Criticals (packet) deals bonus damage
+PASS Criticals (jump) with KillAura
+PASS Criticals while sprinting
+PASS TriggerBot
+PASS AimAssist
+PASS Velocity
+PASS AutoTotem
+PASS AutoArmor
+PASS AutoEat
+PASS AutoRespawn
+PASS InventoryMove (real key press)
+PASS FastPlace
+PASS FastBreak
+PASS ChestStealer
+PASS Nuker
+PASS Scaffold
+PASS Timer
+PASS FullBright
+PASS AntiAFK
+PASS DiscordRPC (fake Discord socket)
+PASS Notifications
+PASS config save and load
+PASS world render modules and MiddleClickFriend
+DONE passed=40 failed=0
