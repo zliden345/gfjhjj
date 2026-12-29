@@ -6,7 +6,7 @@
     "ClientPlayerEntityMixin", "EntityMixin", "GameOptionsMixin", "InteractionManagerAccessor",
     "InteractionManagerMixin", "KeyboardMixin", "LivingEntityMixin", "LivingEntityRendererMixin",
     "MinecraftClientAccessor", "MinecraftClientMixin", "MouseMixin", "NetworkHandlerMixin",
-    "PlayerEntityMixin", "RenderTickCounterMixin", "SimpleOptionAccessor"
+    "PlayerEntityMixin", "RenderTickCounterMixin", "SimpleOptionAccessor", "SessionAccessor"
   ],
   "injectors": { "defaultRequire": 1 }
 }

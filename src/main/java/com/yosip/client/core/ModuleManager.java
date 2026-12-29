@@ -29,6 +29,7 @@ public final class ModuleManager {
                 new Sprint(), new Speed(), new NoSlow(), new Step(), new Spider(), new SafeWalk(),
                 new AutoRespawn(), new InventoryMove(), new FastPlace(), new FastBreak(),
                 new ESP(), new PlayerESP(), new ItemESP(), new Tracers(), new FullBright(), new NameTags(), new StorageESP(),
+                new TargetHUD(), new Crosshair(), new ChinaHat(), new JumpCircles(), new Trails(), new HitParticles(),
                 new Scaffold(), new Nuker(), new Timer(),
                 new MiddleClickFriend(), new Notifications(), new AntiAFK(), new DiscordRPC(), new ModuleList());
     }

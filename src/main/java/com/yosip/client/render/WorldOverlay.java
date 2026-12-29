@@ -34,6 +34,7 @@ public final class WorldOverlay {
     static Vec3d camera = Vec3d.ZERO;
     /** How many shapes the last frame drew; used by diagnostics. */
     public static int drawn;
+    public static int cosmetics;
 
     private WorldOverlay() {}
 
@@ -68,6 +69,7 @@ public final class WorldOverlay {
             for (StorageESP.Found f : storage.found()) shapes.add(new Shape(new Box(f.pos()).contract(0.02), f.color()));
         }
         drawn = shapes.size() + lines.size();
+        cosmetics = Cosmetics.render(context, delta, VIEW, camera);
         if (drawn == 0) return;
 
         Matrix4fStack stack = RenderSystem.getModelViewStack();

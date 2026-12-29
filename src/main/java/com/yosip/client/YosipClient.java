@@ -1,5 +1,9 @@
 package com.yosip.client;
 
+import com.yosip.client.account.Accounts;
+import com.yosip.client.module.render.Crosshair;
+import com.yosip.client.ui.MainMenuScreen;
+import net.minecraft.client.gui.screen.TitleScreen;
 import com.yosip.client.core.ConfigManager;
 import com.yosip.client.core.ModuleManager;
 import com.yosip.client.hud.HudManager;
@@ -24,7 +28,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class YosipClient implements ClientModInitializer {
     public static final String NAME = "Yosip Client";
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.1.0";
 
     private static boolean loaded;
 
@@ -37,6 +41,7 @@ public final class YosipClient implements ClientModInitializer {
             ModuleManager.get(ModuleList.class).setEnabled(true);
             ModuleManager.get(Notifications.class).setEnabled(true);
             ConfigManager.loadStartup();
+            Accounts.load();
             ModuleManager.get(Notifications.class).apply();
             loaded = true;
         });
@@ -50,6 +55,22 @@ public final class YosipClient implements ClientModInitializer {
             Rotations.tick();
             ModuleManager.tick(mc);
         });
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            // The title screen is swapped here because the game creates it in several places.
+            if (loaded && mc.getOverlay() == null && mc.currentScreen != null && mc.currentScreen.getClass() == TitleScreen.class
+                    && ModuleManager.get(ClientSettings.class).mainMenu.get()) {
+                mc.setScreen(new MainMenuScreen());
+            }
+        });
+        HudLayerRegistrationCallback.EVENT.register(layers -> layers.replaceLayer(IdentifiedLayer.CROSSHAIR,
+                vanilla -> IdentifiedLayer.of(IdentifiedLayer.CROSSHAIR, (ctx, counter) -> {
+                    Crosshair crosshair = ModuleManager.get(Crosshair.class);
+                    if (!crosshair.isEnabled() || !MinecraftClient.getInstance().options.getPerspective().isFirstPerson()) {
+                        vanilla.render(ctx, counter);
+                    } else if (!MinecraftClient.getInstance().options.hudHidden) {
+                        crosshair.draw(ctx);
+                    }
+                })));
         WorldRenderEvents.LAST.register(WorldOverlay::render);
         HudLayerRegistrationCallback.EVENT.register(layers -> layers.attachLayerAfter(
                 IdentifiedLayer.MISC_OVERLAYS, Identifier.of("yosip", "hud"), HudManager::render));

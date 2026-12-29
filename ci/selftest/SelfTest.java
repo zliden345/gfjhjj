@@ -207,8 +207,12 @@ public class SelfTest implements ClientModInitializer {
 
     private void run() {
         try {
-            while (game(() -> !(mc.currentScreen instanceof TitleScreen) || mc.getOverlay() != null)) sleep(500);
+            while (game(() -> !(mc.currentScreen instanceof com.yosip.client.ui.MainMenuScreen) || mc.getOverlay() != null)) sleep(500);
             sleep(1500);
+            log("PASS custom main menu replaces the title screen");
+            passed++;
+            shot("04_main_menu");
+            menuTests();
             run(() -> {
                 var rules = new GameRules(DataConfiguration.SAFE_MODE.enabledFeatures());
                 var info = new LevelInfo("selftest", GameMode.SURVIVAL, false, Difficulty.NORMAL, true, rules, DataConfiguration.SAFE_MODE);
@@ -238,7 +242,74 @@ public class SelfTest implements ClientModInitializer {
         mc.execute(mc::scheduleStop);
     }
 
+    private void type(String text) {
+        run(() -> text.chars().forEach(c -> mc.currentScreen.charTyped((char) c, 0)));
+        run(() -> mc.currentScreen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, 0, 0));
+    }
+
+    /** Before a world exists: the account switcher. */
+    private void menuTests() {
+        try {
+            String launcher = game(() -> mc.getSession().getUsername());
+            run(() -> mc.setScreen(new com.yosip.client.ui.AccountScreen(mc.currentScreen)));
+            waitTicks(5);
+            type("ab");
+            check(com.yosip.client.account.Accounts.names().isEmpty(), "short name accepted");
+            run(() -> { for (int i = 0; i < 2; i++) mc.currentScreen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSPACE, 0, 0); });
+            type("Second_Nick");
+            type("Yosip_Test");
+            check(game(() -> mc.getSession().getUsername()).equals("Yosip_Test"), "session not switched");
+            shot("05_accounts");
+            run(() -> com.yosip.client.account.Accounts.use(""));
+            check(game(() -> mc.getSession().getUsername()).equals(launcher), "launcher account not restored");
+            run(() -> com.yosip.client.account.Accounts.use("Yosip_Test"));
+            passed++;
+            log("PASS account switching in the menu");
+        } catch (Throwable e) {
+            failed++;
+            log("FAIL account switching: " + e);
+        }
+        run(() -> mc.setScreen(new TitleScreen()));
+    }
+
     private void tests() {
+        test("world joined with the chosen account", () ->
+                check(me().equals("Yosip_Test") && serverPlayer().getGameProfile().getName().equals("Yosip_Test"), me()));
+
+        test("TargetHUD, HitParticles and Crosshair", () -> {
+            ZombieEntity z = zombie(0, 2);
+            TargetHUD hud = on(TargetHUD.class);
+            on(HitParticles.class);
+            on(Crosshair.class);
+            on(KillAura.class);
+            check(waitFor(() -> hud.target() != null && z.getHealth() < z.getMaxHealth(), 60), "no target");
+            shot("06_target");
+        });
+
+        test("ChinaHat, Trails and JumpCircles", () -> {
+            on(ChinaHat.class);
+            Trails trails = on(Trails.class);
+            JumpCircles circles = on(JumpCircles.class);
+            run(() -> {
+                mc.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_BACK);
+                mc.player.setPitch(25);
+                mc.options.forwardKey.setPressed(true);
+            });
+            waitTicks(12);
+            run(() -> mc.options.jumpKey.setPressed(true));
+            boolean jumped = waitFor(() -> !circles.circles().isEmpty(), 30);
+            run(() -> mc.options.jumpKey.setPressed(false));
+            waitTicks(3);
+            check(jumped, "no jump circle");
+            check(trails.points().size() > 5, "no trail");
+            check(WorldOverlay.cosmetics >= 3, "drawn " + WorldOverlay.cosmetics);
+            shot("07_visuals");
+            run(() -> {
+                mc.options.forwardKey.setPressed(false);
+                mc.options.setPerspective(net.minecraft.client.option.Perspective.FIRST_PERSON);
+            });
+        });
+
         test("mixins apply", () -> run(() -> MixinEnvironment.getCurrentEnvironment().audit()));
 
         test("Right Shift opens the menu (real key press)", () -> {

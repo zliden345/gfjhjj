@@ -4,6 +4,8 @@ import com.yosip.client.YosipClient;
 import com.yosip.client.core.Module;
 import com.yosip.client.core.ModuleManager;
 import com.yosip.client.module.misc.ModuleList;
+import com.yosip.client.module.render.TargetHUD;
+import net.minecraft.entity.LivingEntity;
 import com.yosip.client.ui.Draw;
 import com.yosip.client.ui.Theme;
 import com.yosip.client.util.Notifier;
@@ -185,6 +187,32 @@ final class Widgets {
             Draw.bold(ctx, title, px + 7, py + 3, Theme.argb(Theme.TEXT, fade));
             Draw.text(ctx, Draw.trim(text, width - 14), px + 7, py + 12, Theme.argb(Theme.MUTED, fade));
             Draw.rect(ctx, px + 5, py + 21, (width - 10) * Math.max(0, left), 1, 0, Theme.argb(Theme.accent(), fade));
+        }
+    }
+
+    static final class Target extends HudElement {
+        private float shownHealth = 1;
+
+        Target() { super("TargetHUD", 0.72f, 0.62f); }
+
+        @Override public void render(DrawContext ctx, boolean preview) {
+            LivingEntity target = ModuleManager.get(TargetHUD.class).target();
+            if (target == null && !preview) return;
+            String name = target == null ? "TargetHUD" : target.getName().getString();
+            float health = target == null ? 14 : target.getHealth() + target.getAbsorptionAmount();
+            float max = target == null ? 20 : target.getMaxHealth();
+            float ratio = Math.max(0, Math.min(1, health / max));
+            shownHealth = Theme.approach(shownHealth, ratio, 0.016f);
+            width = Math.max(120, Draw.boldWidth(name) + 20);
+            height = 36;
+            int px = left(ctx.getScaledWindowWidth()), py = top(ctx.getScaledWindowHeight());
+            Draw.rect(ctx, px, py, width, height, 7, back(1));
+            Draw.bold(ctx, name, px + 8, py + 5, Theme.argb(Theme.TEXT, 1));
+            String info = String.format(java.util.Locale.ROOT, "%.1f HP", health)
+                    + (target == null || MC.player == null ? "" : "  ·  " + Math.round(MC.player.distanceTo(target)) + "m");
+            Draw.text(ctx, info, px + 8, py + 17, Theme.argb(Theme.MUTED, 1));
+            Draw.rect(ctx, px + 8, py + 29, width - 16, 3, 1.5f, Theme.argb(Theme.TRACK, 1));
+            Draw.rect(ctx, px + 8, py + 29, (width - 16) * shownHealth, 3, 1.5f, Theme.argb(Theme.accent(), 1));
         }
     }
 }

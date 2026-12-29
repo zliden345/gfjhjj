@@ -35,6 +35,7 @@ public final class HudManager {
         ELEMENTS.add(new Widgets.Armor());
         ELEMENTS.add(new Widgets.Potions());
         ELEMENTS.add(new Widgets.Toasts());
+        ELEMENTS.add(new Widgets.Target());
     }
 
     private static String direction() {

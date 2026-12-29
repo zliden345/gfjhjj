@@ -1,4 +1,4 @@
-# Yosip Client 1.0.0
+# Yosip Client 1.1.0
 
 Utility / PvP клиент для Minecraft 1.21.4 (Fabric, Java 21).
 
@@ -9,7 +9,7 @@ Utility / PvP клиент для Minecraft 1.21.4 (Fabric, Java 21).
 1. Установить Java 21 (официальный лаунчер ставит её сам).
 2. Установить Fabric Loader 0.16+ для 1.21.4: https://fabricmc.net/use/installer/
 3. Скачать Fabric API для 1.21.4: https://modrinth.com/mod/fabric-api
-4. Положить `fabric-api-*.jar` и `yosip-client-1.0.0.jar` в папку `.minecraft/mods`.
+4. Положить `fabric-api-*.jar` и `yosip-client-1.1.0.jar` в папку `.minecraft/mods`.
 5. Запустить профиль `fabric-loader-1.21.4`. В мире нажать **Right Shift**.
 
 ## Управление
@@ -18,6 +18,12 @@ Utility / PvP клиент для Minecraft 1.21.4 (Fabric, Java 21).
 - Выбор Mode: ЛКМ вперёд, ПКМ назад.
 - **HUD editor**: ЛКМ перетаскивает, ПКМ скрывает, R сбрасывает.
 - **Configs**: профили в `.minecraft/config/yosip/profiles/*.json`.
+
+## Главное меню и аккаунты
+Клиент заменяет стандартное главное меню (отключается: ClientSettings → Custom main menu).
+Кнопка **Аккаунты**: добавить ник, переключиться, удалить, вернуться к аккаунту лаунчера.
+Это офлайн-ники: они работают в одиночной игре и на серверах без проверки лицензии.
+Хранятся только имена в `config/yosip/accounts.json`.
 
 ## Замечания
 - DiscordRPC: создайте приложение на https://discord.com/developers/applications
